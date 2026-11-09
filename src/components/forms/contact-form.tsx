@@ -1,0 +1,130 @@
+"use client";
+
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
+import { Input, Textarea, Label } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+
+/** Contact enquiry form — posts to /api/contact (Resend-backed). */
+export function ContactForm() {
+  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const payload = {
+      name: String(form.get("name") ?? ""),
+      email: String(form.get("email") ?? ""),
+      category: String(form.get("category") ?? "general"),
+      order_number: String(form.get("order_number") ?? ""),
+      message: String(form.get("message") ?? ""),
+      company: String(form.get("company") ?? ""),
+    };
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (payload.message.trim().length < 10) {
+      setError("Please add a little more detail to your message.");
+      return;
+    }
+
+    setError(null);
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setError(data.error ?? "Something went wrong. Please try again.");
+        setStatus("idle");
+        return;
+      }
+      setStatus("done");
+    } catch {
+      setError("Network error. Please try again.");
+      setStatus("idle");
+    }
+  }
+
+  if (status === "done") {
+    return (
+      <div className="rounded-2xl border border-sage/40 bg-sage/10 p-8 text-center">
+        <h3 className="font-serif text-2xl text-forest">Thank you</h3>
+        <p className="mt-2 text-muted">
+          Your message has been sent. We&apos;ll get back to you as soon as we can.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={onSubmit}
+      className="rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8"
+      noValidate
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <Label htmlFor="name">Your name</Label>
+          <Input id="name" name="name" required autoComplete="name" />
+        </div>
+        <div>
+          <Label htmlFor="email">Email address</Label>
+          <Input id="email" name="email" type="email" required autoComplete="email" />
+        </div>
+      </div>
+
+      <div className="mt-5">
+        <Label htmlFor="category">What is your enquiry about?</Label>
+        <select
+          id="category"
+          name="category"
+          defaultValue="general"
+          className="flex h-11 w-full rounded-lg border border-line bg-surface px-4 text-sm text-ink focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
+        >
+          <option value="general">General enquiry</option>
+          <option value="order">Order enquiry</option>
+          <option value="subscription">Subscription enquiry</option>
+        </select>
+      </div>
+
+      <div className="mt-5">
+        <Label htmlFor="order_number">Order number (optional)</Label>
+        <Input id="order_number" name="order_number" placeholder="e.g. NISR-2026-00001" />
+      </div>
+
+      <div className="mt-5">
+        <Label htmlFor="message">Your message</Label>
+        <Textarea id="message" name="message" required rows={6} />
+      </div>
+
+      {/* Honeypot (hidden from users) */}
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+      />
+
+      {error && <p className="mt-4 text-sm text-brown">{error}</p>}
+
+      <Button type="submit" size="lg" disabled={status === "sending"} className="mt-6 w-full sm:w-auto">
+        {status === "sending" ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" /> Sending…
+          </>
+        ) : (
+          "Send message"
+        )}
+      </Button>
+    </form>
+  );
+}

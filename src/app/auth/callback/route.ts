@@ -1,0 +1,61 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+import { sendEmail } from "@/lib/email/resend";
+import { welcomeEmail } from "@/lib/email/templates";
+import { publicEnv } from "@/lib/env";
+
+/** Sends a one-time welcome email the first time an account is confirmed. */
+async function maybeSendWelcome(supabase: Awaited<ReturnType<typeof createClient>>) {
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return;
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("full_name, welcomed_at")
+      .eq("id", user.id)
+      .maybeSingle();
+    if (!profile || profile.welcomed_at) return;
+
+    await supabase
+      .from("profiles")
+      .update({ welcomed_at: new Date().toISOString() })
+      .eq("id", user.id);
+
+    const email = welcomeEmail({
+      name: profile.full_name ?? "",
+      shopUrl: `${publicEnv.siteUrl}/shop`,
+    });
+    if (user.email) await sendEmail({ to: user.email, ...email });
+  } catch {
+    /* welcome email is best-effort */
+  }
+}
+
+/**
+ * Handles the redirect from Supabase email links (confirmation, password
+ * recovery, magic links). Exchanges the one-time code for a session cookie,
+ * then forwards the user to a safe internal path.
+ */
+export async function GET(request: Request) {
+  const { searchParams, origin } = new URL(request.url);
+  const code = searchParams.get("code");
+  const rawNext = searchParams.get("next") ?? "/account";
+  // Only allow internal, single-slash paths (prevent open redirects).
+  const next =
+    rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/account";
+
+  if (code) {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) {
+      await maybeSendWelcome(supabase);
+      return NextResponse.redirect(`${origin}${next}`);
+    }
+  }
+
+  return NextResponse.redirect(
+    `${origin}/sign-in?error=${encodeURIComponent("link_invalid")}`,
+  );
+}
