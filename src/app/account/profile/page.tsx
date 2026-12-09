@@ -19,12 +19,15 @@ export default async function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
-        <h2 className="font-serif text-xl">Your details</h2>
-        <p className="mt-1 text-sm text-muted">
+      <div className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+          Profile
+        </p>
+        <h2 className="mt-2 font-serif text-2xl text-forest">Your details</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">
           Keep your contact information up to date.
         </p>
-        <div className="mt-6">
+        <div className="mt-7 border-t border-line pt-7">
           <ProfileForm
             email={user.email ?? ""}
             fullName={profile?.full_name ?? ""}
@@ -34,14 +37,14 @@ export default async function ProfilePage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
-        <h2 className="font-serif text-xl">Password & security</h2>
-        <p className="mt-1 text-sm text-muted">
+      <div className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
+        <h2 className="font-serif text-xl text-forest">Password &amp; security</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">
           We&apos;ll email you a secure link to set a new password.
         </p>
         <Link
           href="/forgot-password"
-          className={cn(buttonVariants({ variant: "outline" }), "mt-4")}
+          className={cn(buttonVariants({ variant: "outline" }), "mt-5")}
         >
           Change password
         </Link>

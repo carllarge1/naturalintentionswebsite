@@ -69,7 +69,7 @@ export function ProductForm({
             id="category_id"
             name="category_id"
             defaultValue={product?.category_id ?? ""}
-            className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
+            className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm shadow-sm focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
           >
             <option value="">— None —</option>
             {categories.map((c) => (

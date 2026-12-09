@@ -55,10 +55,10 @@ export default async function AdminOrdersPage({
         key={label}
         href={href}
         className={cn(
-          "whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+          "whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors duration-300",
           active
-            ? "border-sage-dark bg-sage-dark text-cream"
-            : "border-line bg-surface text-forest/75 hover:border-sage/50",
+            ? "border-forest bg-forest text-cream"
+            : "border-line bg-surface text-forest/75 hover:border-sage/50 hover:bg-sage/10",
         )}
       >
         {label}
@@ -68,7 +68,14 @@ export default async function AdminOrdersPage({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-forest sm:text-3xl">Orders</h1>
+      <header>
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+          Fulfilment
+        </p>
+        <h1 className="mt-2 font-serif text-[1.8rem] leading-[1.08] text-forest sm:text-[2.15rem]">
+          Orders
+        </h1>
+      </header>
 
       <form className="relative max-w-sm">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -77,7 +84,7 @@ export default async function AdminOrdersPage({
           name="q"
           defaultValue={q ?? ""}
           placeholder="Search order # or email…"
-          className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-4 text-sm focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
+          className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-4 text-sm shadow-sm placeholder:text-muted/70 focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
         />
       </form>
 
@@ -88,46 +95,51 @@ export default async function AdminOrdersPage({
         )}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-        {orders.length === 0 ? (
-          <p className="p-10 text-center text-sm text-muted">No orders found.</p>
-        ) : (
+      {orders.length === 0 ? (
+        <div className="rounded-[1.5rem] border border-dashed border-beige-dark bg-surface/70 p-10 text-center">
+          <p className="text-sm text-muted">No orders found.</p>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <table className="w-full text-sm">
-            <thead className="border-b border-line bg-cream-dark/40 text-left text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-line bg-cream-dark/50 text-left text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted">
               <tr>
-                <th className="px-4 py-3 font-medium">Order</th>
-                <th className="hidden px-4 py-3 font-medium sm:table-cell">Customer</th>
-                <th className="hidden px-4 py-3 font-medium md:table-cell">Date</th>
-                <th className="px-4 py-3 font-medium">Status</th>
-                <th className="px-4 py-3 text-right font-medium">Total</th>
+                <th className="px-5 py-3.5 font-semibold">Order</th>
+                <th className="hidden px-5 py-3.5 font-semibold sm:table-cell">Customer</th>
+                <th className="hidden px-5 py-3.5 font-semibold md:table-cell">Date</th>
+                <th className="px-5 py-3.5 font-semibold">Status</th>
+                <th className="px-5 py-3.5 text-right font-semibold">Total</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {orders.map((o) => (
-                <tr key={o.id} className="hover:bg-cream-dark/30">
-                  <td className="px-4 py-3">
-                    <Link href={`/admin/orders/${o.id}`} className="font-medium text-sage-dark hover:underline">
+                <tr key={o.id} className="transition-colors hover:bg-cream-dark/30">
+                  <td className="px-5 py-4">
+                    <Link
+                      href={`/admin/orders/${o.id}`}
+                      className="link-underline pb-0.5 font-medium text-forest"
+                    >
                       {o.order_number}
                     </Link>
                   </td>
-                  <td className="hidden max-w-48 truncate px-4 py-3 text-muted sm:table-cell">
+                  <td className="hidden max-w-48 truncate px-5 py-4 text-muted sm:table-cell">
                     {o.customer_email ?? "—"}
                   </td>
-                  <td className="hidden px-4 py-3 text-muted md:table-cell">
+                  <td className="hidden px-5 py-4 text-muted md:table-cell">
                     {formatDate(o.created_at)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-5 py-4">
                     <StatusBadge status={o.status} />
                   </td>
-                  <td className="px-4 py-3 text-right font-medium text-forest">
+                  <td className="px-5 py-4 text-right font-serif text-[1.02rem] text-forest">
                     {formatPrice(o.total_cents)}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

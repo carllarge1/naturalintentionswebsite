@@ -17,7 +17,7 @@ export function Stars({
         <Star
           key={i}
           style={{ width: size, height: size }}
-          className={i <= rounded ? "fill-brown text-brown" : "fill-none text-line"}
+          className={i <= rounded ? "fill-honey text-honey" : "fill-none text-line"}
         />
       ))}
     </span>

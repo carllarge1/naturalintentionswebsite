@@ -13,7 +13,14 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader title="Privacy Policy" eyebrow="Your data" />
+      <PageHeader
+        title={
+          <>
+            Privacy <em>Policy</em>
+          </>
+        }
+        eyebrow="Your data"
+      />
       <Container className="py-14">
         <ReviewNotice />
         <Prose>

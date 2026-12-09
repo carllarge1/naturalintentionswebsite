@@ -113,7 +113,7 @@ export function ImagesManager({
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={uploading}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-cream-dark/30 px-4 py-6 text-sm font-medium text-sage-dark hover:border-sage/50 disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-[1.25rem] border border-dashed border-beige-dark bg-cream-dark/20 px-4 py-7 text-sm font-medium text-sage-dark transition-colors duration-300 hover:border-sage-dark/50 hover:bg-sage/10 disabled:opacity-60"
       >
         {uploading ? (
           <>

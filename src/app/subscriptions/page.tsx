@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Repeat, Package, CalendarClock } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/layout/page-header";
+import { Reveal } from "@/components/motion/reveal";
 import { SubscriptionBuilder } from "@/components/subscriptions/subscription-builder";
 import { getProducts } from "@/lib/queries/products";
 import { getCurrentUser } from "@/lib/auth";
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { icon: Package, title: "Choose your products", body: "Build a monthly box from our range." },
-  { icon: Repeat, title: "Delivered monthly", body: "A fresh delivery every billing cycle." },
-  { icon: CalendarClock, title: "Manage any time", body: "Pause, update or cancel from your account." },
+  { n: "01", title: "Choose your products", body: "Build a monthly box from our range." },
+  { n: "02", title: "Delivered monthly", body: "A fresh delivery every billing cycle." },
+  { n: "03", title: "Manage any time", body: "Pause, update or cancel from your account." },
 ];
 
 export default async function SubscriptionsPage() {
@@ -36,22 +36,32 @@ export default async function SubscriptionsPage() {
     <>
       <PageHeader
         eyebrow="Monthly deliveries"
-        title="Subscribe & never run out"
+        title={
+          <>
+            Subscribe &amp; never run <em>out</em>
+          </>
+        }
         description="Choose your favourite natural-care products and receive them every month. Cancel any time."
       />
 
-      <Container className="py-12">
-        <div className="mb-12 grid gap-6 sm:grid-cols-3">
-          {STEPS.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="flex gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage/15 text-sage-dark">
-                <Icon className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="font-medium text-forest">{title}</p>
-                <p className="text-sm text-muted">{body}</p>
+      <Container className="py-14 sm:py-16">
+        <div className="mb-14 grid gap-x-8 gap-y-10 sm:grid-cols-3">
+          {STEPS.map(({ n, title, body }, i) => (
+            <Reveal key={n} delay={i * 90}>
+              <div className="group relative border-t border-line pt-6">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 h-px w-10 bg-sage-dark transition-all duration-500 group-hover:w-full"
+                />
+                <span className="font-serif text-sm italic text-sage-dark">
+                  {n}
+                </span>
+                <h3 className="mt-3 font-serif text-xl text-forest">{title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                  {body}
+                </p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 

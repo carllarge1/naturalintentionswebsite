@@ -11,8 +11,15 @@ export const metadata: Metadata = {
 export default function CartPage() {
   return (
     <>
-      <PageHeader title="Your cart" eyebrow="Checkout" />
-      <Container className="py-12">
+      <PageHeader
+        eyebrow="Checkout"
+        title={
+          <>
+            Your <em>cart</em>
+          </>
+        }
+      />
+      <Container className="py-14 sm:py-16">
         <CartView />
       </Container>
     </>

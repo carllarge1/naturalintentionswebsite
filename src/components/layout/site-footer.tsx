@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
+import { LogoMark } from "@/components/brand/logo";
+import { SprigBranch } from "@/components/brand/botanicals";
 import { Container } from "@/components/ui/container";
 import { NewsletterForm } from "@/components/marketing/newsletter-form";
 import { CurrentYear } from "@/components/layout/current-year";
@@ -28,18 +29,53 @@ const HELP_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-line bg-cream-dark">
-      <Container className="py-14">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="relative mt-28 overflow-hidden rounded-t-[2.5rem] bg-forest-deep text-cream">
+      <SprigBranch className="pointer-events-none absolute -right-10 -top-6 w-56 rotate-[18deg] text-sage/15" />
+      <SprigBranch className="pointer-events-none absolute -left-14 bottom-10 w-44 -rotate-[160deg] text-sage/10" />
+
+      <Container className="relative pb-10 pt-16 sm:pt-20">
+        {/* Signature line + newsletter */}
+        <div className="grid gap-10 border-b border-cream/10 pb-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-light">
+              Natural Intentions Soap
+            </p>
+            <p className="mt-4 max-w-xl font-serif text-3xl leading-[1.15] text-cream sm:text-4xl">
+              Created with <em className="text-sage-light">purpose</em>, inspired
+              by family, made with care.
+            </p>
+          </div>
+          <div>
+            <p className="mb-3 text-sm text-cream/70">
+              New soaps, seasonal releases and gentle updates — no spam.
+            </p>
+            <NewsletterForm tone="dark" />
+          </div>
+        </div>
+
+        {/* Brand + link columns */}
+        <div className="grid gap-12 py-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-xs">
-            <Logo />
-            <p className="mt-4 text-sm leading-relaxed text-muted">
+            <span className="inline-flex items-center gap-2.5">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-cream/10 ring-1 ring-cream/15">
+                <LogoMark className="h-7 w-7 text-sage-light" />
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="font-serif text-lg font-semibold text-cream">
+                  Natural Intentions
+                </span>
+                <span className="mt-0.5 text-[0.6rem] font-medium uppercase tracking-[0.3em] text-sage-light">
+                  Soap · Est. 2009
+                </span>
+              </span>
+            </span>
+            <p className="mt-5 text-sm leading-relaxed text-cream/60">
               Handmade natural soaps and personal-care products, created with
               purpose and made with care in Australia since 2009.
             </p>
             <a
               href={`mailto:${publicEnv.businessEmail}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-sage-dark hover:underline"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-sage-light hover:text-cream"
             >
               <Mail className="h-4 w-4" />
               {publicEnv.businessEmail}
@@ -51,31 +87,20 @@ export function SiteFooter() {
           <FooterColumn title="Help" links={HELP_LINKS} />
         </div>
 
-        <div className="mt-12 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-          <div className="grid gap-5 md:grid-cols-[1fr_1.1fr] md:items-center">
-            <div>
-              <h3 className="font-serif text-xl">Join the Natural Intentions list</h3>
-              <p className="mt-1 text-sm text-muted">
-                New soaps, seasonal releases and gentle updates — no spam.
-              </p>
-            </div>
-            <NewsletterForm />
-          </div>
-        </div>
-
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row">
+        {/* Bottom bar */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-6 text-xs text-cream/50 sm:flex-row">
           <p>
             © <CurrentYear fallback={2026} /> Natural Intentions Soap. All
             rights reserved.
           </p>
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <Link href="/privacy" className="hover:text-sage-dark">
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <Link href="/privacy" className="transition-colors hover:text-cream">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-sage-dark">
+            <Link href="/terms" className="transition-colors hover:text-cream">
               Terms
             </Link>
-            <Link href="/scam-awareness" className="hover:text-sage-dark">
+            <Link href="/scam-awareness" className="transition-colors hover:text-cream">
               Scam Awareness
             </Link>
           </p>
@@ -94,15 +119,15 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-brown">
+      <h4 className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-sage-light">
         {title}
       </h4>
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-5 space-y-3">
         {links.map((l) => (
           <li key={l.href + l.label}>
             <Link
               href={l.href}
-              className="text-sm text-muted transition-colors hover:text-sage-dark"
+              className="link-underline pb-0.5 text-sm text-cream/65 transition-colors hover:text-cream"
             >
               {l.label}
             </Link>

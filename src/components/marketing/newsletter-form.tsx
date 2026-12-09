@@ -3,9 +3,17 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 /** Newsletter signup — double opt-in via /api/newsletter/subscribe + Resend. */
-export function NewsletterForm({ compact = false }: { compact?: boolean }) {
+export function NewsletterForm({
+  compact = false,
+  tone = "light",
+}: {
+  compact?: boolean;
+  /** "dark" adapts colours for forest sections */
+  tone?: "light" | "dark";
+}) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
@@ -40,7 +48,11 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   }
 
   if (state === "done") {
-    return <p className="text-sm text-sage-dark">{message}</p>;
+    return (
+      <p className={tone === "dark" ? "text-sm text-sage-light" : "text-sm text-sage-dark"}>
+        {message}
+      </p>
+    );
   }
 
   return (
@@ -61,14 +73,27 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           setEmail(e.target.value);
           if (state === "error") setState("idle");
         }}
-        className={compact ? "bg-surface" : "sm:flex-1"}
+        className={
+          tone === "dark"
+            ? `border-transparent bg-white/95 ${compact ? "" : "sm:flex-1"}`
+            : compact
+              ? "bg-surface"
+              : "sm:flex-1"
+        }
         aria-invalid={state === "error"}
       />
-      <Button type="submit" size={compact ? "sm" : "md"} disabled={state === "sending"}>
+      <Button
+        type="submit"
+        variant={tone === "dark" ? "light" : "primary"}
+        size={compact ? "sm" : "md"}
+        disabled={state === "sending"}
+      >
         {state === "sending" ? "…" : "Subscribe"}
       </Button>
       {state === "error" && message && (
-        <p className="w-full text-xs text-brown">{message}</p>
+        <p className={cn("w-full text-xs", tone === "dark" ? "text-beige" : "text-brown")}>
+          {message}
+        </p>
       )}
     </form>
   );

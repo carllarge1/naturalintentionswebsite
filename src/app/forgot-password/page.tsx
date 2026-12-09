@@ -11,12 +11,19 @@ export const metadata: Metadata = {
 export default function ForgotPasswordPage() {
   return (
     <AuthShell
-      title="Reset your password"
+      title={
+        <>
+          Reset your <em>password</em>
+        </>
+      }
       subtitle="Enter your email and we'll send you a link to set a new password."
       footer={
         <>
           Remembered it?{" "}
-          <Link href="/sign-in" className="font-medium text-sage-dark hover:underline">
+          <Link
+            href="/sign-in"
+            className="link-underline pb-0.5 font-medium text-sage-dark"
+          >
             Back to sign in
           </Link>
         </>

@@ -30,8 +30,15 @@ export default async function AdminProductsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-forest sm:text-3xl">Manage Marketplace</h1>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <header>
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+            Catalogue
+          </p>
+          <h1 className="mt-2 font-serif text-[1.8rem] leading-[1.08] text-forest sm:text-[2.15rem]">
+            Manage Marketplace
+          </h1>
+        </header>
         <div className="flex gap-2">
           <Link href="/admin/products/categories" className={cn(buttonVariants({ variant: "outline" }))}>
             <Tags className="h-4 w-4" /> Categories
@@ -42,47 +49,52 @@ export default async function AdminProductsPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-        {products.length === 0 ? (
-          <div className="p-12 text-center">
-            <p className="text-sm text-muted">No products yet.</p>
-            <Link href="/admin/products/new" className={cn(buttonVariants({ variant: "secondary" }), "mt-4")}>
-              Add your first product
-            </Link>
-          </div>
-        ) : (
+      {products.length === 0 ? (
+        <div className="rounded-[1.5rem] border border-dashed border-beige-dark bg-surface/70 p-12 text-center">
+          <p className="text-sm text-muted">No products yet.</p>
+          <Link href="/admin/products/new" className={cn(buttonVariants({ variant: "secondary" }), "mt-5")}>
+            Add your first product
+          </Link>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <table className="w-full text-sm">
-            <thead className="border-b border-line bg-cream-dark/40 text-left text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-line bg-cream-dark/50 text-left text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted">
               <tr>
-                <th className="px-4 py-3 font-medium">Product</th>
-                <th className="hidden px-4 py-3 font-medium sm:table-cell">Category</th>
-                <th className="px-4 py-3 font-medium">Price</th>
-                <th className="px-4 py-3 font-medium">Stock</th>
-                <th className="px-4 py-3 font-medium">Status</th>
+                <th className="px-5 py-3.5 font-semibold">Product</th>
+                <th className="hidden px-5 py-3.5 font-semibold sm:table-cell">Category</th>
+                <th className="px-5 py-3.5 font-semibold">Price</th>
+                <th className="px-5 py-3.5 font-semibold">Stock</th>
+                <th className="px-5 py-3.5 font-semibold">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {products.map((p) => (
-                <tr key={p.id} className="hover:bg-cream-dark/30">
-                  <td className="px-4 py-3">
-                    <Link href={`/admin/products/${p.id}`} className="font-medium text-sage-dark hover:underline">
+                <tr key={p.id} className="transition-colors hover:bg-cream-dark/30">
+                  <td className="px-5 py-4">
+                    <Link
+                      href={`/admin/products/${p.id}`}
+                      className="link-underline pb-0.5 font-medium text-forest"
+                    >
                       {p.name}
                     </Link>
                   </td>
-                  <td className="hidden px-4 py-3 text-muted sm:table-cell">
+                  <td className="hidden px-5 py-4 text-muted sm:table-cell">
                     {p.product_categories?.name ?? "—"}
                   </td>
-                  <td className="px-4 py-3 text-forest">{formatPrice(p.price_cents)}</td>
-                  <td className="px-4 py-3 text-muted">
+                  <td className="px-5 py-4 font-serif text-[1.02rem] text-forest">
+                    {formatPrice(p.price_cents)}
+                  </td>
+                  <td className="px-5 py-4 text-muted">
                     {p.track_inventory ? p.stock_quantity : "∞"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-5 py-4">
                     <div className="flex flex-wrap gap-1.5">
-                      <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", p.is_published ? "bg-sage/20 text-sage-dark" : "bg-line/60 text-muted")}>
+                      <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", p.is_published ? "bg-sage/20 text-sage-dark" : "bg-line/60 text-muted")}>
                         {p.is_published ? "Published" : "Draft"}
                       </span>
                       {p.is_featured && (
-                        <span className="rounded-full bg-brown/10 px-2 py-0.5 text-xs font-medium text-brown">Featured</span>
+                        <span className="rounded-full bg-brown/10 px-2.5 py-0.5 text-xs font-medium text-brown">Featured</span>
                       )}
                     </div>
                   </td>
@@ -90,8 +102,8 @@ export default async function AdminProductsPage() {
               ))}
             </tbody>
           </table>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

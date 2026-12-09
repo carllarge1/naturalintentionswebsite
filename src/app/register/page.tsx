@@ -17,12 +17,19 @@ export default async function RegisterPage() {
 
   return (
     <AuthShell
-      title="Create your account"
+      title={
+        <>
+          Create your <em>account</em>
+        </>
+      }
       subtitle="Join Natural Intentions Soap — it only takes a moment."
       footer={
         <>
           Already have an account?{" "}
-          <Link href="/sign-in" className="font-medium text-sage-dark hover:underline">
+          <Link
+            href="/sign-in"
+            className="link-underline pb-0.5 font-medium text-sage-dark"
+          >
             Sign in
           </Link>
         </>

@@ -22,12 +22,19 @@ export default async function SignInPage({
 
   return (
     <AuthShell
-      title="Welcome back"
+      title={
+        <>
+          Welcome <em>back</em>
+        </>
+      }
       subtitle="Sign in to track orders, manage subscriptions and check out faster."
       footer={
         <>
           New here?{" "}
-          <Link href="/register" className="font-medium text-sage-dark hover:underline">
+          <Link
+            href="/register"
+            className="link-underline pb-0.5 font-medium text-sage-dark"
+          >
             Create an account
           </Link>
         </>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Input, Textarea, Label } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Flourish } from "@/components/brand/botanicals";
 
 /** Contact enquiry form — posts to /api/contact (Resend-backed). */
 export function ContactForm() {
@@ -54,9 +55,12 @@ export function ContactForm() {
 
   if (status === "done") {
     return (
-      <div className="rounded-2xl border border-sage/40 bg-sage/10 p-8 text-center">
-        <h3 className="font-serif text-2xl text-forest">Thank you</h3>
-        <p className="mt-2 text-muted">
+      <div className="flex h-full min-h-72 flex-col items-center justify-center rounded-[1.5rem] border border-sage/40 bg-sage/10 p-10 text-center sm:p-14">
+        <Flourish className="mb-5" />
+        <h3 className="font-serif text-[1.8rem] leading-[1.08] text-forest sm:text-3xl">
+          Thank <em>you</em>
+        </h3>
+        <p className="mt-3 max-w-sm leading-relaxed text-muted">
           Your message has been sent. We&apos;ll get back to you as soon as we can.
         </p>
       </div>
@@ -66,10 +70,14 @@ export function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8"
+      className="rounded-[1.5rem] border border-line bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-9"
       noValidate
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <h2 className="font-serif text-[1.6rem] leading-[1.08] text-forest sm:text-[1.8rem]">
+        Send us a <em>message</em>
+      </h2>
+
+      <div className="mt-8 grid gap-6 sm:grid-cols-2">
         <div>
           <Label htmlFor="name">Your name</Label>
           <Input id="name" name="name" required autoComplete="name" />
@@ -80,13 +88,13 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <Label htmlFor="category">What is your enquiry about?</Label>
         <select
           id="category"
           name="category"
           defaultValue="general"
-          className="flex h-11 w-full rounded-lg border border-line bg-surface px-4 text-sm text-ink focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
+          className="flex h-11 w-full rounded-lg border border-line bg-surface px-4 text-sm text-ink shadow-sm transition-colors focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
         >
           <option value="general">General enquiry</option>
           <option value="order">Order enquiry</option>
@@ -94,12 +102,12 @@ export function ContactForm() {
         </select>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <Label htmlFor="order_number">Order number (optional)</Label>
         <Input id="order_number" name="order_number" placeholder="e.g. NISR-2026-00001" />
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <Label htmlFor="message">Your message</Label>
         <Textarea id="message" name="message" required rows={6} />
       </div>
@@ -114,9 +122,13 @@ export function ContactForm() {
         aria-hidden="true"
       />
 
-      {error && <p className="mt-4 text-sm text-brown">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-5 text-sm text-brown">
+          {error}
+        </p>
+      )}
 
-      <Button type="submit" size="lg" disabled={status === "sending"} className="mt-6 w-full sm:w-auto">
+      <Button type="submit" size="lg" disabled={status === "sending"} className="mt-7 w-full sm:w-auto">
         {status === "sending" ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" /> Sending…

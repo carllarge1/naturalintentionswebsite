@@ -33,11 +33,16 @@ export default async function AccountOrdersPage() {
 
   if (orders.length === 0) {
     return (
-      <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
-        <h2 className="font-serif text-xl">Your orders</h2>
-        <div className="mt-4 rounded-xl border border-dashed border-line bg-cream-dark/40 p-10 text-center">
-          <p className="text-sm text-muted">You haven&apos;t placed an order yet.</p>
-          <Link href="/shop" className={cn(buttonVariants({ variant: "secondary" }), "mt-4")}>
+      <div className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+          Order history
+        </p>
+        <h2 className="mt-2 font-serif text-2xl text-forest">Your orders</h2>
+        <div className="mt-5 rounded-[1.5rem] border border-dashed border-beige-dark bg-cream-dark/40 p-10 text-center">
+          <p className="text-sm leading-relaxed text-muted">
+            You haven&apos;t placed an order yet.
+          </p>
+          <Link href="/shop" className={cn(buttonVariants({ variant: "secondary" }), "mt-5")}>
             Browse the shop
           </Link>
         </div>
@@ -46,30 +51,40 @@ export default async function AccountOrdersPage() {
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6">
-      <h2 className="px-2 font-serif text-xl">Your orders</h2>
-      <ul className="mt-4 divide-y divide-line">
+    <div className="rounded-[1.5rem] border border-line bg-surface p-5 sm:p-7">
+      <div className="px-2">
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+          Order history
+        </p>
+        <h2 className="mt-2 font-serif text-2xl text-forest">Your orders</h2>
+      </div>
+      <ul className="mt-5 divide-y divide-line">
         {orders.map((order) => {
           const itemCount = order.order_items.reduce((n, i) => n + i.quantity, 0);
           return (
             <li key={order.id}>
               <Link
                 href={`/account/orders/${order.id}`}
-                className="flex items-center justify-between gap-4 rounded-xl px-2 py-4 transition-colors hover:bg-cream-dark/40"
+                className="group flex items-center justify-between gap-4 rounded-[1rem] px-2 py-4 transition-colors duration-300 hover:bg-cream-dark/40 sm:px-3"
               >
-                <div>
-                  <p className="font-medium text-forest">{order.order_number}</p>
-                  <p className="text-sm text-muted">
+                <div className="min-w-0">
+                  <p className="font-serif text-[1.05rem] text-forest">
+                    {order.order_number}
+                  </p>
+                  <p className="mt-0.5 text-sm text-muted">
                     {formatDate(order.created_at)} · {itemCount}{" "}
                     {itemCount === 1 ? "item" : "items"}
                   </p>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex shrink-0 items-center gap-3 sm:gap-4">
                   <StatusBadge status={order.status} />
                   <span className="font-medium text-forest">
                     {formatPrice(order.total_cents)}
                   </span>
-                  <ChevronRight className="h-4 w-4 text-muted" />
+                  <span className="hidden h-9 w-9 items-center justify-center rounded-full border border-line text-sage-dark transition-all duration-300 group-hover:border-forest group-hover:bg-forest group-hover:text-cream sm:flex">
+                    <ChevronRight className="h-4 w-4" />
+                  </span>
+                  <ChevronRight className="h-4 w-4 text-muted sm:hidden" />
                 </div>
               </Link>
             </li>

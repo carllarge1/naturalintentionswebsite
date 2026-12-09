@@ -1,5 +1,6 @@
 import { formatPrice } from "@/lib/utils";
 import { publicEnv } from "@/lib/env";
+import { brandColors } from "@/components/brand/colors";
 
 function esc(s: string): string {
   return s
@@ -10,14 +11,16 @@ function esc(s: string): string {
 }
 
 const C = {
-  cream: "#faf6ee",
-  surface: "#ffffff",
-  sage: "#7e9070",
-  sageDark: "#5e6f52",
-  forest: "#36402e",
-  brown: "#6b5842",
-  muted: "#7a7366",
-  line: "#e5dccb",
+  cream: brandColors.cream,
+  surface: brandColors.surface,
+  sage: brandColors.sage,
+  sageLight: brandColors.sageLight,
+  sageDark: brandColors.sageDark,
+  forest: brandColors.forest,
+  forestDeep: brandColors.forestDeep,
+  brown: brandColors.brown,
+  muted: brandColors.muted,
+  line: brandColors.line,
 };
 
 function baseLayout({
@@ -37,9 +40,9 @@ function baseLayout({
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.cream};padding:28px 12px;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${C.surface};border:1px solid ${C.line};border-radius:16px;overflow:hidden;">
-<tr><td style="background:${C.sageDark};padding:22px 32px;">
+<tr><td style="background:${C.forestDeep};padding:22px 32px;">
 <div style="color:${C.cream};font-size:18px;font-weight:600;letter-spacing:.3px;">Natural Intentions Soap</div>
-<div style="color:#d9e0d2;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:2px;">Handmade · Est. 2009</div>
+<div style="color:${C.sageLight};font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:2px;">Handmade · Est. 2009</div>
 </td></tr>
 <tr><td style="padding:32px;">
 <h1 style="margin:0 0 16px;font-size:22px;color:${C.forest};">${esc(heading)}</h1>
@@ -56,7 +59,7 @@ Questions? Reply to this email or contact
 }
 
 function button(href: string, label: string): string {
-  return `<a href="${href}" style="display:inline-block;background:${C.sageDark};color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;">${esc(label)}</a>`;
+  return `<a href="${href}" style="display:inline-block;background:${C.forest};color:${C.cream};text-decoration:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;">${esc(label)}</a>`;
 }
 
 function p(text: string): string {

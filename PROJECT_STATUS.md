@@ -133,6 +133,21 @@ Phased build. Updated as each phase completes.
 - [x] **UX:** branded 404 + error boundary, shop/product loading skeletons,
       recently-viewed products
 
+## ✅ Phase 10 — "Botanical Editorial" visual overhaul + dashboard photos
+
+- [x] New design language site-wide: Fraunces variable w/ true italics + optical
+      sizing, deep forest/honey palette, arch imagery, botanical line art,
+      scroll reveals, marquee, growing-underline links, dark footer
+- [x] Every page restyled (home, about, shop, product, cart, subscriptions,
+      checkout, auth, account, contact, legal, newsletter, 404/error, admin)
+- [x] Fixed cascade-layer bug (base styles now in @layer base so utilities win)
+- [x] **Dashboard-editable site photos:** Admin → Site photos (hero, Gina's
+      portrait, About gallery ×3, process shot) + per-category tile photos —
+      every image on the site is now managed from the admin
+      (migration `0012_site_images.sql`, applied to the live DB)
+- [x] Emails, favicon, manifest, OG image refreshed to the new palette
+- [x] Build 56/56 pages · tsc clean · 17/17 tests pass
+
 ---
 
 ### Information still needed from you (collected as phases need them)

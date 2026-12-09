@@ -35,14 +35,23 @@ export default async function AdminOrderDetailPage({
 
   return (
     <div className="space-y-6">
-      <Link href="/admin/orders" className="inline-flex items-center gap-1.5 text-sm text-sage-dark hover:underline">
-        <ArrowLeft className="h-4 w-4" /> Orders
+      <Link
+        href="/admin/orders"
+        className="group inline-flex items-center gap-1.5 text-sm font-medium text-sage-dark"
+      >
+        <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
+        <span className="link-underline pb-0.5">Orders</span>
       </Link>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-forest">{order.order_number}</h1>
-          <p className="text-sm text-muted">Placed {formatDate(order.created_at)}</p>
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+            Order detail
+          </p>
+          <h1 className="mt-2 font-serif text-[1.8rem] leading-[1.08] text-forest">
+            {order.order_number}
+          </h1>
+          <p className="mt-1 text-sm text-muted">Placed {formatDate(order.created_at)}</p>
         </div>
         <StatusBadge status={order.status as OrderStatus} />
       </div>
@@ -51,8 +60,10 @@ export default async function AdminOrderDetailPage({
         {/* Left: details */}
         <div className="space-y-6">
           <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
-            <h2 className="font-serif text-lg">Items</h2>
-            <ul className="mt-3 divide-y divide-line">
+            <h2 className="border-b border-line pb-3 font-serif text-lg text-forest">
+              Items
+            </h2>
+            <ul className="divide-y divide-line">
               {order.order_items.map(
                 (
                   it: {
@@ -63,7 +74,7 @@ export default async function AdminOrderDetailPage({
                   },
                   i: number,
                 ) => (
-                  <li key={i} className="flex justify-between gap-4 py-3 text-sm">
+                  <li key={i} className="flex justify-between gap-4 py-3.5 text-sm">
                     <span className="text-forest">
                       {it.quantity} × {it.product_name}
                       {it.variant_label ? <span className="text-muted"> ({it.variant_label})</span> : null}
@@ -73,50 +84,55 @@ export default async function AdminOrderDetailPage({
                 ),
               )}
             </ul>
-            <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-sm">
+            <dl className="mt-1 space-y-1.5 border-t border-line pt-3.5 text-sm">
               <div className="flex justify-between text-muted">
                 <dt>Subtotal</dt><dd>{formatPrice(order.subtotal_cents)}</dd>
               </div>
               <div className="flex justify-between text-muted">
                 <dt>Shipping</dt><dd>{order.shipping_cents === 0 ? "Free" : formatPrice(order.shipping_cents)}</dd>
               </div>
-              <div className="flex justify-between border-t border-line pt-1.5 font-medium text-forest">
-                <dt>Total</dt><dd>{formatPrice(order.total_cents)}</dd>
+              <div className="flex items-baseline justify-between border-t border-line pt-2 font-medium text-forest">
+                <dt>Total</dt>
+                <dd className="font-serif text-xl">{formatPrice(order.total_cents)}</dd>
               </div>
             </dl>
           </section>
 
           <section className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-line bg-surface p-5">
-              <h3 className="font-serif text-base">Customer</h3>
-              <p className="mt-2 text-sm text-forest">{order.customer_name ?? "—"}</p>
+              <h3 className="font-serif text-base text-forest">Customer</h3>
+              <p className="mt-2.5 text-sm text-forest">{order.customer_name ?? "—"}</p>
               <p className="text-sm text-muted">{order.customer_email ?? "—"}</p>
               {order.customer_phone && <p className="text-sm text-muted">{order.customer_phone}</p>}
-              <p className="mt-2 text-xs text-muted">
+              <p className="mt-3 border-t border-line pt-2.5 text-xs text-muted">
                 Payment: {order.payment_status}
               </p>
             </div>
             <div className="rounded-2xl border border-line bg-surface p-5">
-              <h3 className="font-serif text-base">Shipping to</h3>
+              <h3 className="font-serif text-base text-forest">Shipping to</h3>
               {address ? (
-                <address className="mt-2 text-sm not-italic leading-relaxed text-muted">
+                <address className="mt-2.5 text-sm not-italic leading-relaxed text-muted">
                   {address.line1}
                   {address.line2 ? `, ${address.line2}` : ""}<br />
                   {[address.city, address.state, address.postal_code].filter(Boolean).join(" ")}<br />
                   {address.country}
                 </address>
               ) : (
-                <p className="mt-2 text-sm text-muted">No address captured.</p>
+                <p className="mt-2.5 text-sm text-muted">No address captured.</p>
               )}
             </div>
           </section>
 
           {history.length > 0 && (
             <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
-              <h3 className="font-serif text-base">History</h3>
-              <ol className="mt-3 space-y-3">
+              <h3 className="font-serif text-base text-forest">History</h3>
+              <ol className="mt-4 space-y-4 border-l border-line pl-5">
                 {history.map((h, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm">
+                  <li key={i} className="relative flex flex-wrap items-start gap-3 text-sm">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[1.45rem] top-1.5 h-2 w-2 rounded-full bg-sage-dark"
+                    />
                     <StatusBadge status={h.status as OrderStatus} />
                     <div>
                       {h.note && <p className="text-muted">{h.note}</p>}
@@ -132,14 +148,14 @@ export default async function AdminOrderDetailPage({
         {/* Right: actions */}
         <div className="space-y-6">
           <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
-            <h3 className="font-serif text-base">Update status</h3>
-            <div className="mt-3">
+            <h3 className="font-serif text-base text-forest">Update status</h3>
+            <div className="mt-3.5">
               <StatusForm orderId={order.id} current={order.status as OrderStatus} />
             </div>
           </section>
           <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
-            <h3 className="font-serif text-base">Tracking</h3>
-            <div className="mt-3">
+            <h3 className="font-serif text-base text-forest">Tracking</h3>
+            <div className="mt-3.5">
               <TrackingForm
                 orderId={order.id}
                 trackingNumber={order.tracking_number ?? ""}
@@ -148,8 +164,8 @@ export default async function AdminOrderDetailPage({
             </div>
           </section>
           <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
-            <h3 className="font-serif text-base">Internal notes</h3>
-            <div className="mt-3">
+            <h3 className="font-serif text-base text-forest">Internal notes</h3>
+            <div className="mt-3.5">
               <NotesForm orderId={order.id} notes={order.internal_notes ?? ""} />
             </div>
           </section>

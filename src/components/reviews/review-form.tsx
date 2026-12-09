@@ -56,15 +56,18 @@ export function ReviewForm({
               key={i}
               type="button"
               aria-label={`${i} star${i > 1 ? "s" : ""}`}
+              aria-pressed={i <= rating}
               onClick={() => setRating(i)}
               onMouseEnter={() => setHover(i)}
               onMouseLeave={() => setHover(0)}
-              className="p-0.5"
+              className="group rounded-full p-0.5"
             >
               <Star
                 className={cn(
-                  "h-6 w-6 transition-colors",
-                  i <= (hover || rating) ? "fill-brown text-brown" : "fill-none text-line",
+                  "h-6 w-6 transition-all duration-200 group-hover:-translate-y-0.5",
+                  i <= (hover || rating)
+                    ? "fill-honey text-honey"
+                    : "fill-none text-line group-hover:text-honey/60",
                 )}
               />
             </button>

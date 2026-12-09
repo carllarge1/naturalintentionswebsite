@@ -39,46 +39,76 @@ export default async function AdminCustomerPage({
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Link href="/admin/customers" className="inline-flex items-center gap-1.5 text-sm text-sage-dark hover:underline">
-        <ArrowLeft className="h-4 w-4" /> Customers
+      <Link
+        href="/admin/customers"
+        className="group inline-flex items-center gap-1.5 text-sm font-medium text-sage-dark"
+      >
+        <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
+        <span className="link-underline pb-0.5">Customers</span>
       </Link>
 
-      <div className="rounded-2xl border border-line bg-surface p-6">
-        <h1 className="text-2xl font-semibold text-forest">{profile.full_name || "Customer"}</h1>
-        <p className="mt-1 text-sm text-muted">{profile.email}</p>
+      <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+          Customer
+        </p>
+        <h1 className="mt-2 font-serif text-[1.8rem] leading-[1.08] text-forest">
+          {profile.full_name || "Customer"}
+        </h1>
+        <p className="mt-1.5 text-sm text-muted">{profile.email}</p>
         {profile.phone && <p className="text-sm text-muted">{profile.phone}</p>}
-        <div className="mt-4 flex flex-wrap gap-6 text-sm">
+        <div className="mt-5 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-5 text-sm">
           <div>
-            <p className="text-muted">Orders</p>
-            <p className="font-serif text-xl text-forest">{orderList.length}</p>
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted">
+              Orders
+            </p>
+            <p className="mt-1.5 font-serif text-2xl leading-none text-forest">
+              {orderList.length}
+            </p>
           </div>
           <div>
-            <p className="text-muted">Total spent</p>
-            <p className="font-serif text-xl text-forest">{formatPrice(totalSpent)}</p>
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted">
+              Total spent
+            </p>
+            <p className="mt-1.5 font-serif text-2xl leading-none text-forest">
+              {formatPrice(totalSpent)}
+            </p>
           </div>
           <div>
-            <p className="text-muted">Joined</p>
-            <p className="font-serif text-xl text-forest">{formatDate(profile.created_at)}</p>
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted">
+              Joined
+            </p>
+            <p className="mt-1.5 font-serif text-2xl leading-none text-forest">
+              {formatDate(profile.created_at)}
+            </p>
           </div>
         </div>
       </div>
 
       <div className="rounded-2xl border border-line bg-surface p-6">
-        <h2 className="font-serif text-lg">Order history</h2>
+        <h2 className="border-b border-line pb-3 font-serif text-lg text-forest">
+          Order history
+        </h2>
         {orderList.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">No orders yet.</p>
+          <div className="mt-4 rounded-[1.25rem] border border-dashed border-beige-dark bg-cream-dark/20 p-6 text-center">
+            <p className="text-sm text-muted">No orders yet.</p>
+          </div>
         ) : (
-          <ul className="mt-3 divide-y divide-line">
+          <ul className="divide-y divide-line">
             {orderList.map((o) => (
               <li key={o.id}>
-                <Link href={`/admin/orders/${o.id}`} className="flex items-center justify-between gap-3 py-3 hover:opacity-80">
+                <Link
+                  href={`/admin/orders/${o.id}`}
+                  className="flex items-center justify-between gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-cream-dark/30"
+                >
                   <div>
                     <p className="font-medium text-forest">{o.order_number}</p>
                     <p className="text-xs text-muted">{formatDate(o.created_at)}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <StatusBadge status={o.status as OrderStatus} />
-                    <span className="font-medium text-forest">{formatPrice(o.total_cents)}</span>
+                    <span className="font-serif text-[1.02rem] text-forest">
+                      {formatPrice(o.total_cents)}
+                    </span>
                   </div>
                 </Link>
               </li>
@@ -89,10 +119,12 @@ export default async function AdminCustomerPage({
 
       {subs && subs.length > 0 && (
         <div className="rounded-2xl border border-line bg-surface p-6">
-          <h2 className="font-serif text-lg">Subscriptions</h2>
-          <ul className="mt-3 space-y-2 text-sm">
+          <h2 className="border-b border-line pb-3 font-serif text-lg text-forest">
+            Subscriptions
+          </h2>
+          <ul className="mt-3 space-y-2.5 text-sm">
             {subs.map((s) => (
-              <li key={s.id} className="flex justify-between">
+              <li key={s.id} className="flex justify-between gap-3">
                 <span className="text-forest">{s.plan_name ?? "Subscription"}</span>
                 <span className="text-muted">{s.status}</span>
               </li>

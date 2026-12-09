@@ -32,13 +32,13 @@ export function Pagination({
 
   return (
     <nav
-      className="mt-12 flex items-center justify-center gap-1.5"
+      className="mt-14 flex items-center justify-center gap-1.5"
       aria-label="Pagination"
     >
       {currentPage > 1 && (
         <Link
           href={href(currentPage - 1)}
-          className="flex h-10 items-center gap-1 rounded-full border border-line bg-surface px-3 text-sm text-forest hover:border-sage/50"
+          className="flex h-10 items-center gap-1 rounded-full border border-line bg-surface px-3.5 text-sm text-forest transition-colors hover:border-sage/60 hover:text-sage-dark"
         >
           <ChevronLeft className="h-4 w-4" /> Prev
         </Link>
@@ -49,15 +49,19 @@ export function Pagination({
         const gap = prev && p - prev > 1;
         return (
           <span key={p} className="flex items-center gap-1.5">
-            {gap && <span className="px-1 text-muted">…</span>}
+            {gap && (
+              <span aria-hidden="true" className="px-1 font-serif italic text-muted">
+                …
+              </span>
+            )}
             <Link
               href={href(p)}
               aria-current={p === currentPage ? "page" : undefined}
               className={cn(
                 "flex h-10 w-10 items-center justify-center rounded-full border text-sm transition-colors",
                 p === currentPage
-                  ? "border-sage-dark bg-sage-dark text-cream"
-                  : "border-line bg-surface text-forest hover:border-sage/50",
+                  ? "border-forest bg-forest font-medium text-cream shadow-[var(--shadow-soft)]"
+                  : "border-line bg-surface text-forest hover:border-sage/60 hover:text-sage-dark",
               )}
             >
               {p}
@@ -69,7 +73,7 @@ export function Pagination({
       {currentPage < totalPages && (
         <Link
           href={href(currentPage + 1)}
-          className="flex h-10 items-center gap-1 rounded-full border border-line bg-surface px-3 text-sm text-forest hover:border-sage/50"
+          className="flex h-10 items-center gap-1 rounded-full border border-line bg-surface px-3.5 text-sm text-forest transition-colors hover:border-sage/60 hover:text-sage-dark"
         >
           Next <ChevronRight className="h-4 w-4" />
         </Link>

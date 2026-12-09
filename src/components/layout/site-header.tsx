@@ -78,14 +78,13 @@ export function SiteHeader() {
           : "border-transparent",
       )}
     >
-      <div className="bg-sage-dark text-center text-[0.72rem] tracking-wide text-cream/95">
-        <p className="py-1.5">
-          Handmade in Australia · Natural ingredients · Crafted with care since
-          2009
+      <div className="bg-forest text-center text-cream/90">
+        <p className="py-2 text-[0.6rem] font-medium uppercase tracking-[0.32em]">
+          Handmade in Australia · Est. 2009
         </p>
       </div>
 
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Logo />
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -97,8 +96,8 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "text-sm font-medium text-forest/80 transition-colors hover:text-sage-dark",
-                    active && "text-sage-dark",
+                    "link-underline pb-1 text-sm font-medium text-forest/75 transition-colors hover:text-forest",
+                    active && "text-forest [background-size:100%_1.5px]",
                   )}
                 >
                   {item.label}

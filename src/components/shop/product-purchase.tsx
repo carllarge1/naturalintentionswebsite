@@ -71,17 +71,21 @@ export function ProductPurchase({ product }: { product: PurchaseProduct }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-baseline gap-3">
-        <span className="font-serif text-3xl text-forest">{formatPrice(price)}</span>
+      <div className="flex flex-wrap items-baseline gap-3 border-b border-line pb-5">
+        <span className="font-serif text-4xl leading-none text-forest">
+          {formatPrice(price)}
+        </span>
         {weight ? <span className="text-sm text-muted">· {weight}g</span> : null}
       </div>
 
       {hasVariants && (
         <div>
-          <p className="mb-2 text-sm font-medium text-forest">
+          <p className="mb-2.5 text-sm font-medium text-forest">
             {attributeName}
             {needsVariant && (
-              <span className="ml-2 text-xs font-normal text-brown">Please select</span>
+              <span className="serif-italic ml-2 text-xs font-normal text-brown">
+                Please select
+              </span>
             )}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -94,11 +98,12 @@ export function ProductPurchase({ product }: { product: PurchaseProduct }) {
                   type="button"
                   disabled={!vInStock}
                   onClick={() => setVariantId(v.id)}
+                  aria-pressed={active}
                   className={cn(
-                    "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+                    "rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300",
                     active
-                      ? "border-sage-dark bg-sage-dark text-cream"
-                      : "border-line bg-surface text-forest hover:border-sage/50",
+                      ? "border-forest bg-forest text-cream shadow-[var(--shadow-soft)]"
+                      : "border-line bg-surface text-forest hover:border-sage/60",
                     !vInStock && "cursor-not-allowed text-muted line-through opacity-60",
                   )}
                 >
@@ -112,17 +117,22 @@ export function ProductPurchase({ product }: { product: PurchaseProduct }) {
 
       {/* Quantity + stock */}
       <div className="flex flex-wrap items-center gap-4">
-        <div className="inline-flex items-center rounded-full border border-line bg-surface">
+        <div className="inline-flex items-center rounded-full border border-line bg-surface shadow-[var(--shadow-soft)]">
           <button
             type="button"
             aria-label="Decrease quantity"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             disabled={qty <= 1}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-sage/10 disabled:opacity-40"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-forest transition-colors hover:bg-sage/10 disabled:opacity-40"
           >
             <Minus className="h-4 w-4" />
           </button>
-          <span className="w-8 text-center text-sm font-medium">{qty}</span>
+          <span
+            aria-live="polite"
+            className="w-10 text-center font-serif text-base text-forest"
+          >
+            {qty}
+          </span>
           <button
             type="button"
             aria-label="Increase quantity"
@@ -130,7 +140,7 @@ export function ProductPurchase({ product }: { product: PurchaseProduct }) {
               setQty((q) => (maxStock ? Math.min(maxStock, q + 1) : q + 1))
             }
             disabled={!!maxStock && qty >= maxStock}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-sage/10 disabled:opacity-40"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-forest transition-colors hover:bg-sage/10 disabled:opacity-40"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -138,12 +148,17 @@ export function ProductPurchase({ product }: { product: PurchaseProduct }) {
 
         {inStock ? (
           tracked && stock <= 5 && !needsVariant ? (
-            <span className="text-sm text-brown">Only {stock} left</span>
+            <span className="serif-italic text-sm text-brown">
+              Only {stock} left
+            </span>
           ) : (
-            <span className="text-sm text-sage-dark">In stock</span>
+            <span className="inline-flex items-center gap-2 text-sm text-sage-dark">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sage-dark" />
+              In stock
+            </span>
           )
         ) : (
-          <span className="text-sm text-brown">Sold out</span>
+          <span className="text-sm font-medium text-brown">Sold out</span>
         )}
       </div>
 
@@ -167,7 +182,10 @@ export function ProductPurchase({ product }: { product: PurchaseProduct }) {
           )}
         </Button>
         {added && (
-          <Link href="/cart" className="text-sm font-medium text-sage-dark hover:underline">
+          <Link
+            href="/cart"
+            className="link-underline pb-0.5 font-serif text-[0.95rem] italic text-sage-dark"
+          >
             View cart →
           </Link>
         )}

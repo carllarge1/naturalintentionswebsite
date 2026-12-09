@@ -12,7 +12,14 @@ export const metadata: Metadata = {
 export default function ReturnsPage() {
   return (
     <>
-      <PageHeader title="Returns & Refund Policy" eyebrow="If something's not right" />
+      <PageHeader
+        title={
+          <>
+            Returns & <em>Refund</em> Policy
+          </>
+        }
+        eyebrow="If something's not right"
+      />
       <Container className="py-14">
         <ReviewNotice />
         <Prose>

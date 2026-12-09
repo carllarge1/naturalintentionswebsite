@@ -32,7 +32,7 @@ export function StatusForm({
           id="status"
           name="status"
           defaultValue={current}
-          className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
+          className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm shadow-sm focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
         >
           {ORDER_STATUS_FLOW.map((s) => (
             <option key={s} value={s}>

@@ -35,12 +35,22 @@ export default async function AdminDiscountsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-forest sm:text-3xl">Discount codes</h1>
+      <header>
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+          Promotions
+        </p>
+        <h1 className="mt-2 font-serif text-[1.8rem] leading-[1.08] text-forest sm:text-[2.15rem]">
+          Discount codes
+        </h1>
+      </header>
 
       <form
         action={createDiscountAction}
-        className="grid gap-4 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid gap-4 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3"
       >
+        <h2 className="border-b border-line pb-3 font-serif text-lg text-forest sm:col-span-2 lg:col-span-3">
+          Create a code
+        </h2>
         <div>
           <Label htmlFor="code">Code</Label>
           <Input id="code" name="code" placeholder="SPRING10" required />
@@ -50,7 +60,7 @@ export default async function AdminDiscountsPage() {
           <select
             id="discount_type"
             name="discount_type"
-            className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
+            className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm shadow-sm focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
           >
             <option value="percentage">Percentage (%)</option>
             <option value="fixed_amount">Fixed amount ($)</option>
@@ -79,39 +89,41 @@ export default async function AdminDiscountsPage() {
         </div>
       </form>
 
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-        {codes.length === 0 ? (
-          <p className="p-10 text-center text-sm text-muted">No discount codes yet.</p>
-        ) : (
+      {codes.length === 0 ? (
+        <div className="rounded-[1.5rem] border border-dashed border-beige-dark bg-surface/70 p-10 text-center">
+          <p className="text-sm text-muted">No discount codes yet.</p>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <table className="w-full text-sm">
-            <thead className="border-b border-line bg-cream-dark/40 text-left text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-line bg-cream-dark/50 text-left text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted">
               <tr>
-                <th className="px-4 py-3 font-medium">Code</th>
-                <th className="px-4 py-3 font-medium">Discount</th>
-                <th className="hidden px-4 py-3 font-medium sm:table-cell">Used</th>
-                <th className="hidden px-4 py-3 font-medium md:table-cell">Expires</th>
-                <th className="px-4 py-3 font-medium">Active</th>
-                <th className="px-4 py-3"></th>
+                <th className="px-5 py-3.5 font-semibold">Code</th>
+                <th className="px-5 py-3.5 font-semibold">Discount</th>
+                <th className="hidden px-5 py-3.5 font-semibold sm:table-cell">Used</th>
+                <th className="hidden px-5 py-3.5 font-semibold md:table-cell">Expires</th>
+                <th className="px-5 py-3.5 font-semibold">Active</th>
+                <th className="px-5 py-3.5"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {codes.map((c) => (
-                <tr key={c.id}>
-                  <td className="px-4 py-3 font-medium text-forest">{c.code}</td>
-                  <td className="px-4 py-3 text-muted">
+                <tr key={c.id} className="transition-colors hover:bg-cream-dark/30">
+                  <td className="px-5 py-4 font-medium text-forest">{c.code}</td>
+                  <td className="px-5 py-4 text-muted">
                     {c.discount_type === "percentage"
                       ? `${c.value}% off`
                       : `${formatPrice(c.value)} off`}
                     {c.min_order_cents > 0 ? ` · min ${formatPrice(c.min_order_cents)}` : ""}
                   </td>
-                  <td className="hidden px-4 py-3 text-muted sm:table-cell">
+                  <td className="hidden px-5 py-4 text-muted sm:table-cell">
                     {c.times_redeemed}
                     {c.max_redemptions != null ? ` / ${c.max_redemptions}` : ""}
                   </td>
-                  <td className="hidden px-4 py-3 text-muted md:table-cell">
+                  <td className="hidden px-5 py-4 text-muted md:table-cell">
                     {c.expires_at ? formatDate(c.expires_at) : "—"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-5 py-4">
                     <form action={toggleDiscountAction}>
                       <input type="hidden" name="id" value={c.id} />
                       <input type="hidden" name="is_active" value={String(c.is_active)} />
@@ -119,18 +131,22 @@ export default async function AdminDiscountsPage() {
                         type="submit"
                         className={
                           c.is_active
-                            ? "rounded-full bg-sage/20 px-2.5 py-1 text-xs font-medium text-sage-dark"
-                            : "rounded-full bg-line/60 px-2.5 py-1 text-xs font-medium text-muted"
+                            ? "rounded-full bg-sage/20 px-2.5 py-1 text-xs font-medium text-sage-dark transition-colors hover:bg-sage/30"
+                            : "rounded-full bg-line/60 px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-line"
                         }
                       >
                         {c.is_active ? "Active" : "Inactive"}
                       </button>
                     </form>
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-5 py-4 text-right">
                     <form action={deleteDiscountAction}>
                       <input type="hidden" name="id" value={c.id} />
-                      <button type="submit" aria-label="Delete code" className="rounded-full p-2 text-muted hover:bg-brown/5 hover:text-brown">
+                      <button
+                        type="submit"
+                        aria-label="Delete code"
+                        className="rounded-full p-2 text-muted transition-colors hover:bg-brown/5 hover:text-brown"
+                      >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </form>
@@ -139,8 +155,8 @@ export default async function AdminDiscountsPage() {
               ))}
             </tbody>
           </table>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -19,9 +19,9 @@ export function VariantsManager({
   return (
     <div className="space-y-4">
       {variants.length > 0 && (
-        <ul className="divide-y divide-line rounded-xl border border-line">
+        <ul className="divide-y divide-line overflow-hidden rounded-[1.25rem] border border-line">
           {variants.map((v) => (
-            <li key={v.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+            <li key={v.id} className="flex items-center justify-between gap-3 px-4 py-3.5 text-sm transition-colors hover:bg-cream-dark/30">
               <div>
                 <span className="font-medium text-forest">
                   {v.name}: {v.value}
@@ -42,7 +42,7 @@ export function VariantsManager({
         </ul>
       )}
 
-      <form action={addVariantAction} className="grid gap-3 rounded-xl border border-dashed border-line p-4 sm:grid-cols-[1fr_1fr_1fr_1fr_auto]">
+      <form action={addVariantAction} className="grid gap-3 rounded-[1.25rem] border border-dashed border-beige-dark bg-cream-dark/20 p-4 sm:grid-cols-[1fr_1fr_1fr_1fr_auto]">
         <input type="hidden" name="product_id" value={productId} />
         <Input name="name" placeholder="Option (e.g. Scent)" required />
         <Input name="value" placeholder="Value (e.g. Lavender)" required />

@@ -1,32 +1,40 @@
 @import "tailwindcss";
 
 /* =============================================================================
-   Natural Intentions Soap — brand design tokens
-   A warm, botanical, light-first palette: sage green, cream, beige, earthy brown.
+   Natural Intentions Soap — design language "Botanical Editorial"
+   Warm, artisan, light-first: deep forest + sage greens on cream, with honey
+   and earthy brown accents. Oversized serif display type (Fraunces, with true
+   italics) against quiet humanist body text.
+
+   NOTE: base styles live in @layer base and custom classes in
+   @layer components so Tailwind utilities (text-cream etc.) always win.
    ========================================================================== */
 
 @theme {
   /* Brand palette */
-  --color-cream: #faf6ee;
-  --color-cream-dark: #f1eadc;
-  --color-beige: #e7dcc9;
-  --color-beige-dark: #d8c9b0;
+  --color-cream: #faf6ed;
+  --color-cream-dark: #f1ebdd;
+  --color-beige: #e8deca;
+  --color-beige-dark: #d6c7ac;
 
-  --color-sage: #7e9070;
-  --color-sage-light: #a7b79a;
-  --color-sage-dark: #5e6f52;
+  --color-sage: #869873;
+  --color-sage-light: #b5c2a6;
+  --color-sage-dark: #57684b;
 
-  --color-forest: #36402e;
-  --color-brown: #6b5842;
-  --color-brown-light: #8a765d;
+  --color-forest: #2f3a28;
+  --color-forest-deep: #222b1c;
 
-  --color-ink: #2e2a24;
-  --color-muted: #7a7366;
-  --color-line: #e5dccb;
+  --color-brown: #7a5f43;
+  --color-brown-light: #9a7e5c;
+  --color-honey: #c0923f;
+
+  --color-ink: #2a2721;
+  --color-muted: #6f6a5c;
+  --color-line: #e4dac6;
 
   /* Semantic aliases */
   --color-background: var(--color-cream);
-  --color-surface: #ffffff;
+  --color-surface: #fffdf7;
   --color-foreground: var(--color-ink);
   --color-primary: var(--color-sage-dark);
   --color-primary-foreground: #ffffff;
@@ -42,76 +50,145 @@
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
 
-  /* Shadows */
-  --shadow-soft: 0 1px 2px rgba(54, 64, 46, 0.04), 0 8px 24px rgba(54, 64, 46, 0.06);
-  --shadow-card: 0 1px 3px rgba(54, 64, 46, 0.06), 0 12px 32px rgba(54, 64, 46, 0.08);
+  /* Shadows — soft, warm, never grey */
+  --shadow-soft: 0 1px 2px rgba(47, 58, 40, 0.05), 0 10px 30px -8px rgba(47, 58, 40, 0.1);
+  --shadow-card: 0 2px 4px rgba(47, 58, 40, 0.06), 0 18px 44px -12px rgba(47, 58, 40, 0.16);
+  --shadow-float: 0 24px 60px -16px rgba(34, 43, 28, 0.28);
 }
 
-:root {
-  color-scheme: light;
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "liga" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--color-forest);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    font-weight: 560;
+  }
+
+  /* Fraunces italic accent inside headings & editorial copy */
+  h1 em, h2 em, h3 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 480;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-sage-light);
+    color: var(--color-forest);
+  }
+
+  /* Thin, elegant focus ring for accessibility */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-sage-dark);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
-  font-feature-settings: "liga" 1, "calt" 1;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  color: var(--color-forest);
-  letter-spacing: -0.015em;
-  line-height: 1.1;
-}
-
-/* Subtle paper grain for a tactile, premium feel: a faint non-interactive
-   overlay that never affects layout, clicks or stacking of real content. */
+/* Subtle paper grain: a faint non-interactive overlay (never affects layout,
+   clicks or stacking of real content). */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.025;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Consistent soft hover-lift for interactive cards. */
-.lift {
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease;
-}
-.lift:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card);
-}
+/* ------------------------------------------------------------------ Motion */
 
-::selection {
-  background-color: var(--color-sage-light);
-  color: var(--color-forest);
-}
-
-/* Gentle entrance animation used by sections */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.animate-fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-/* Respect reduced motion */
+@layer components {
+  /* Gentle entrance (used above the fold, where scroll reveal would lag) */
+  .animate-fade-up {
+    animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Serif italic accent outside headings */
+  .serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 480;
+    letter-spacing: -0.01em;
+  }
+
+  /* Scroll-triggered reveal — pair with <Reveal> (components/motion/reveal) */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Marquee strip — pair with <Marquee> */
+  .marquee-track {
+    animation: marquee-scroll 36s linear infinite;
+  }
+
+  /* Growing-underline link */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 calc(100% - 1px);
+    background-repeat: no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover,
+  .group:hover .link-underline {
+    background-size: 100% 1.5px;
+  }
+
+  /* Consistent soft hover-lift for interactive cards */
+  .lift {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease;
+  }
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Respect reduced motion — intentionally unlayered so it wins everywhere */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -121,11 +198,11 @@ body::after {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Thin, elegant focus ring for accessibility */
-:where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-sage-dark);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
 }

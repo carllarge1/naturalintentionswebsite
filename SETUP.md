@@ -45,11 +45,11 @@ below are configured.
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
    - `anon public` key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `service_role` key → `SUPABASE_SERVICE_ROLE_KEY` (server-only, keep secret)
-3. **Apply the database schema.** Open **SQL Editor** and run each file in
-   `supabase/migrations/` **in order** (`0001` → `0008`). Then optionally run
-   `supabase/seed.sql` for starter categories.
-   *(Later we can switch to the Supabase CLI for automated migrations; for now
-   the SQL editor is the simplest path.)*
+3. **Apply the database schema.** Open **SQL Editor**, paste the whole of
+   `supabase/COMPLETE_SETUP.sql` (all migrations + starter categories) and run
+   it once. **Already set up earlier?** Only paste the migrations added since —
+   e.g. `supabase/migrations/0012_site_images.sql` (dashboard-editable site
+   photos).
 4. **Grant the owner admin.** Have Gina register a normal account on the site
    first (so her `auth.users` row exists), then in the SQL Editor run:
    ```sql

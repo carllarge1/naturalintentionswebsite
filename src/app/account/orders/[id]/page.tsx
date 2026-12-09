@@ -47,25 +47,35 @@ export default async function OrderDetailPage({
     <div className="space-y-6">
       <Link
         href="/account/orders"
-        className="inline-flex items-center gap-1.5 text-sm text-sage-dark hover:underline"
+        className="group inline-flex items-center gap-1.5 text-sm font-medium text-sage-dark"
       >
-        <ArrowLeft className="h-4 w-4" /> All orders
+        <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />{" "}
+        <span className="link-underline pb-0.5">All orders</span>
       </Link>
 
-      <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+      <div className="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-serif text-2xl">{order.order_number}</h2>
-            <p className="text-sm text-muted">Placed {formatDate(order.created_at)}</p>
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+              Order
+            </p>
+            <h2 className="mt-1.5 font-serif text-2xl text-forest">
+              {order.order_number}
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              Placed {formatDate(order.created_at)}
+            </p>
           </div>
           <StatusBadge status={order.status as OrderStatus} />
         </div>
 
         {order.tracking_number && (
-          <div className="mt-5 flex items-center gap-2 rounded-xl border border-sage/30 bg-sage/10 p-3 text-sm text-sage-dark">
-            <Truck className="h-4 w-4" />
+          <div className="mt-6 flex items-center gap-3 rounded-[1rem] border border-sage/30 bg-sage/10 px-4 py-3.5 text-sm text-sage-dark">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage/20">
+              <Truck className="h-4 w-4" />
+            </span>
             <span>
-              Tracking: <strong>{order.tracking_number}</strong>
+              Tracking: <strong className="font-semibold">{order.tracking_number}</strong>
               {order.carrier ? ` · ${order.carrier}` : ""}
             </span>
           </div>
@@ -83,9 +93,12 @@ export default async function OrderDetailPage({
               },
               i: number,
             ) => (
-              <li key={i} className="flex justify-between gap-4 py-3 text-sm">
+              <li key={i} className="flex justify-between gap-4 py-3.5 text-sm">
                 <span className="text-forest">
-                  {item.quantity} × {item.product_name}
+                  <span className="font-serif italic text-sage-dark">
+                    {item.quantity} ×
+                  </span>{" "}
+                  {item.product_name}
                   {item.variant_label ? (
                     <span className="text-muted"> ({item.variant_label})</span>
                   ) : null}
@@ -107,9 +120,11 @@ export default async function OrderDetailPage({
             <dt>Shipping</dt>
             <dd>{order.shipping_cents === 0 ? "Free" : formatPrice(order.shipping_cents)}</dd>
           </div>
-          <div className="flex justify-between border-t border-line pt-2 font-medium text-forest">
-            <dt>Total</dt>
-            <dd>{formatPrice(order.total_cents)}</dd>
+          <div className="flex justify-between border-t border-line pt-3 text-forest">
+            <dt className="font-medium">Total</dt>
+            <dd className="font-serif text-lg leading-none">
+              {formatPrice(order.total_cents)}
+            </dd>
           </div>
         </dl>
       </div>
@@ -117,9 +132,9 @@ export default async function OrderDetailPage({
       {/* Shipping + timeline */}
       <div className="grid gap-6 sm:grid-cols-2">
         {address && (
-          <div className="rounded-2xl border border-line bg-surface p-6">
-            <h3 className="font-serif text-lg">Shipping address</h3>
-            <address className="mt-2 text-sm not-italic leading-relaxed text-muted">
+          <div className="rounded-[1.5rem] border border-line bg-surface p-6">
+            <h3 className="font-serif text-lg text-forest">Shipping address</h3>
+            <address className="mt-3 border-t border-line pt-3 text-sm not-italic leading-relaxed text-muted">
               {order.customer_name && <>{order.customer_name}<br /></>}
               {address.line1}
               {address.line2 ? <>, {address.line2}</> : null}
@@ -134,19 +149,24 @@ export default async function OrderDetailPage({
         )}
 
         {history.length > 0 && (
-          <div className="rounded-2xl border border-line bg-surface p-6">
-            <h3 className="font-serif text-lg">Order history</h3>
-            <ol className="mt-3 space-y-3">
+          <div className="rounded-[1.5rem] border border-line bg-surface p-6">
+            <h3 className="font-serif text-lg text-forest">Order history</h3>
+            <ol className="relative mt-4 space-y-5 border-l border-line pl-5">
               {history.map((h, i) => (
-                <li key={i} className="flex gap-3 text-sm">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sage-dark" />
-                  <div>
-                    <p className="font-medium text-forest">
-                      <StatusBadge status={h.status as OrderStatus} />
-                    </p>
-                    {h.note && <p className="mt-0.5 text-muted">{h.note}</p>}
-                    <p className="text-xs text-muted">{formatDate(h.created_at)}</p>
-                  </div>
+                <li key={i} className="relative text-sm">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[1.55rem] top-1 h-2.5 w-2.5 rounded-full bg-sage ring-4 ring-sage/15"
+                  />
+                  <p className="font-medium text-forest">
+                    <StatusBadge status={h.status as OrderStatus} />
+                  </p>
+                  {h.note && (
+                    <p className="mt-1 leading-relaxed text-muted">{h.note}</p>
+                  )}
+                  <p className="mt-0.5 text-xs text-muted">
+                    {formatDate(h.created_at)}
+                  </p>
                 </li>
               ))}
             </ol>

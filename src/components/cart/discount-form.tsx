@@ -43,15 +43,16 @@ export function DiscountForm() {
 
   if (discountCode && discountCents > 0) {
     return (
-      <div className="flex items-center justify-between rounded-lg border border-sage/40 bg-sage/10 px-3 py-2 text-sm">
-        <span className="inline-flex items-center gap-1.5 font-medium text-sage-dark">
-          <Tag className="h-3.5 w-3.5" /> {discountCode} applied
+      <div className="flex items-center justify-between gap-2 rounded-full border border-sage/40 bg-sage/10 py-1.5 pl-4 pr-1.5 text-sm">
+        <span className="inline-flex min-w-0 items-center gap-1.5 font-medium text-sage-dark">
+          <Tag className="h-3.5 w-3.5 shrink-0" />{" "}
+          <span className="truncate">{discountCode} applied</span>
         </span>
         <button
           type="button"
           onClick={clearDiscount}
           aria-label="Remove discount"
-          className="rounded-full p-1 text-sage-dark hover:bg-sage/20"
+          className="shrink-0 rounded-full p-1.5 text-sage-dark transition-colors hover:bg-sage/20"
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -60,26 +61,30 @@ export function DiscountForm() {
   }
 
   return (
-    <form onSubmit={apply} className="space-y-1.5">
+    <form onSubmit={apply} className="space-y-2">
+      <label htmlFor="cart-discount-code" className="sr-only">
+        Discount code
+      </label>
       <div className="flex gap-2">
         <input
+          id="cart-discount-code"
           value={code}
           onChange={(e) => {
             setCode(e.target.value);
             setMessage(null);
           }}
           placeholder="Discount code"
-          className="h-10 flex-1 rounded-lg border border-line bg-surface px-3 text-sm uppercase placeholder:normal-case placeholder:text-muted/70 focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
+          className="h-11 w-full min-w-0 flex-1 rounded-full border border-line bg-cream/70 px-4 text-sm uppercase transition-colors placeholder:normal-case placeholder:text-muted/70 focus:border-sage focus:bg-surface focus:outline-none focus:ring-2 focus:ring-sage/30"
         />
         <button
           type="submit"
           disabled={busy || !code.trim()}
-          className="rounded-lg border border-sage-dark/40 px-4 text-sm font-medium text-forest hover:bg-sage/10 disabled:opacity-50"
+          className="h-11 shrink-0 rounded-full border border-forest/25 px-5 text-sm font-medium text-forest transition-colors hover:border-forest/60 hover:bg-sage/10 disabled:pointer-events-none disabled:opacity-50"
         >
           Apply
         </button>
       </div>
-      {message && <p className="text-xs text-brown">{message}</p>}
+      {message && <p className="px-1 text-xs text-brown">{message}</p>}
     </form>
   );
 }

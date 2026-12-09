@@ -17,7 +17,11 @@ export default async function ResetPasswordPage() {
 
   return (
     <AuthShell
-      title="Set a new password"
+      title={
+        <>
+          Set a new <em>password</em>
+        </>
+      }
       subtitle={
         user
           ? "Choose a new password for your account."
@@ -27,11 +31,11 @@ export default async function ResetPasswordPage() {
       {user ? (
         <ResetPasswordForm />
       ) : (
-        <p className="text-sm text-muted">
+        <p className="rounded-[1rem] border border-dashed border-beige-dark bg-cream-dark/40 p-5 text-sm leading-relaxed text-muted">
           This password reset link is invalid or has expired.{" "}
           <Link
             href="/forgot-password"
-            className="font-medium text-sage-dark hover:underline"
+            className="link-underline pb-0.5 font-medium text-sage-dark"
           >
             Request a new link
           </Link>

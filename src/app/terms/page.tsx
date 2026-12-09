@@ -12,7 +12,14 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <PageHeader title="Terms & Conditions" eyebrow="The details" />
+      <PageHeader
+        title={
+          <>
+            Terms & <em>Conditions</em>
+          </>
+        }
+        eyebrow="The details"
+      />
       <Container className="py-14">
         <ReviewNotice />
         <Prose>

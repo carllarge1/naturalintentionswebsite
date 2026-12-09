@@ -62,12 +62,12 @@ export function ProfileForm({
         <FieldError message={state.fieldErrors?.phone} />
       </div>
 
-      <label className="flex items-start gap-2.5 text-sm text-muted">
+      <label className="flex items-start gap-3 rounded-[1rem] border border-line bg-cream-dark/40 px-4 py-3.5 text-sm text-muted transition-colors duration-300 hover:border-sage/40">
         <input
           type="checkbox"
           name="marketingOptIn"
           defaultChecked={marketingOptIn}
-          className="mt-0.5 h-4 w-4 rounded border-line text-sage-dark focus:ring-sage/40"
+          className="mt-0.5 h-4 w-4 rounded border-line accent-sage-dark text-sage-dark focus:ring-sage/40"
         />
         <span>Email me new products and occasional updates.</span>
       </label>

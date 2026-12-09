@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { brandColors } from "@/components/brand/colors";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -8,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Handmade natural soaps and personal-care products, made with care since 2009.",
     start_url: "/",
     display: "standalone",
-    background_color: "#faf6ee",
-    theme_color: "#5e6f52",
+    background_color: brandColors.cream,
+    theme_color: brandColors.forest,
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }

@@ -24,11 +24,18 @@ export default async function AdminSubscriptionsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-forest sm:text-3xl">Subscriptions</h1>
+      <header>
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sage-dark">
+          Recurring
+        </p>
+        <h1 className="mt-2 font-serif text-[1.8rem] leading-[1.08] text-forest sm:text-[2.15rem]">
+          Subscriptions
+        </h1>
+      </header>
 
       {subs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-line bg-surface p-10 text-center">
-          <p className="text-sm text-muted">
+        <div className="rounded-[1.5rem] border border-dashed border-beige-dark bg-surface/70 p-10 text-center">
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-muted">
             No subscriptions yet. The recurring monthly subscription service
             (Stripe Billing) is built in the next phase — active subscriptions
             will appear and be manageable here.
@@ -37,25 +44,25 @@ export default async function AdminSubscriptionsPage() {
       ) : (
         <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <table className="w-full text-sm">
-            <thead className="border-b border-line bg-cream-dark/40 text-left text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-line bg-cream-dark/50 text-left text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted">
               <tr>
-                <th className="px-4 py-3 font-medium">Customer</th>
-                <th className="px-4 py-3 font-medium">Plan</th>
-                <th className="px-4 py-3 font-medium">Status</th>
-                <th className="hidden px-4 py-3 font-medium sm:table-cell">Next billing</th>
-                <th className="px-4 py-3 text-right font-medium">Amount</th>
+                <th className="px-5 py-3.5 font-semibold">Customer</th>
+                <th className="px-5 py-3.5 font-semibold">Plan</th>
+                <th className="px-5 py-3.5 font-semibold">Status</th>
+                <th className="hidden px-5 py-3.5 font-semibold sm:table-cell">Next billing</th>
+                <th className="px-5 py-3.5 text-right font-semibold">Amount</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {subs.map((s) => (
-                <tr key={s.id}>
-                  <td className="px-4 py-3 text-muted">{s.profiles?.email ?? "—"}</td>
-                  <td className="px-4 py-3 text-forest">{s.plan_name ?? "—"}</td>
-                  <td className="px-4 py-3 text-muted">{s.status}</td>
-                  <td className="hidden px-4 py-3 text-muted sm:table-cell">
+                <tr key={s.id} className="transition-colors hover:bg-cream-dark/30">
+                  <td className="px-5 py-4 text-muted">{s.profiles?.email ?? "—"}</td>
+                  <td className="px-5 py-4 text-forest">{s.plan_name ?? "—"}</td>
+                  <td className="px-5 py-4 text-muted">{s.status}</td>
+                  <td className="hidden px-5 py-4 text-muted sm:table-cell">
                     {s.next_billing_at ? formatDate(s.next_billing_at) : "—"}
                   </td>
-                  <td className="px-4 py-3 text-right text-forest">
+                  <td className="px-5 py-4 text-right font-serif text-[1.02rem] text-forest">
                     {s.amount_cents != null ? formatPrice(s.amount_cents) : "—"}
                   </td>
                 </tr>
