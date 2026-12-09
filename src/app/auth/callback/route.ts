@@ -48,7 +48,10 @@ const OTP_TYPES = new Set([
 ]);
 
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams, origin: requestOrigin } = new URL(request.url);
+  // Behind Railway's proxy the request origin is the internal host
+  // (localhost:8080), so prefer the configured public site URL.
+  const origin = publicEnv.siteUrl || requestOrigin;
   const code = searchParams.get("code");
   const tokenHash = searchParams.get("token_hash");
   const otpType = searchParams.get("type");
