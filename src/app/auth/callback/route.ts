@@ -38,24 +38,51 @@ async function maybeSendWelcome(supabase: Awaited<ReturnType<typeof createClient
  * recovery, magic links). Exchanges the one-time code for a session cookie,
  * then forwards the user to a safe internal path.
  */
+const OTP_TYPES = new Set([
+  "signup",
+  "invite",
+  "magiclink",
+  "recovery",
+  "email_change",
+  "email",
+]);
+
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
+  const tokenHash = searchParams.get("token_hash");
+  const otpType = searchParams.get("type");
   const rawNext = searchParams.get("next") ?? "/account";
   // Only allow internal, single-slash paths (prevent open redirects).
   const next =
     rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/account";
+  const headers = { "x-auth-flow": "v2" };
 
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       await maybeSendWelcome(supabase);
-      return NextResponse.redirect(`${origin}${next}`);
+      return NextResponse.redirect(`${origin}${next}`, { headers });
+    }
+  }
+
+  // Direct token verification (used by emailed OTP links and admin-generated
+  // links). Verifies against the auth API without any hosted redirect hop.
+  if (tokenHash && otpType && OTP_TYPES.has(otpType)) {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.verifyOtp({
+      type: otpType as "recovery",
+      token_hash: tokenHash,
+    });
+    if (!error) {
+      await maybeSendWelcome(supabase);
+      return NextResponse.redirect(`${origin}${next}`, { headers });
     }
   }
 
   return NextResponse.redirect(
     `${origin}/sign-in?error=${encodeURIComponent("link_invalid")}`,
+    { headers },
   );
 }
