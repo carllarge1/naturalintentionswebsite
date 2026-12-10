@@ -27,9 +27,9 @@ export default function ShippingPage() {
 
           <h2>Where we ship</h2>
           <p>
-            We currently ship across Australia. [Confirm whether you ship
-            internationally; if not, state “We do not ship outside Australia at
-            this time.”]
+            We ship to addresses within Australia only. We do not ship outside
+            Australia at this time, and checkout only accepts Australian
+            delivery addresses.
           </p>
 
           <h2>Shipping costs</h2>
