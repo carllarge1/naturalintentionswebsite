@@ -51,7 +51,8 @@ Stripe Dashboard → **Developers → Webhooks → Add endpoint**:
 
 - URL: `<SITE_URL>/api/stripe/webhook`
 - Events: `checkout.session.completed`, `checkout.session.expired`,
-  `customer.subscription.updated`, `customer.subscription.deleted`,
+  `customer.subscription.created`, `customer.subscription.updated`,
+  `customer.subscription.deleted`,
   `invoice.paid`, `invoice.payment_failed`
 - Copy the signing secret → `STRIPE_WEBHOOK_SECRET` in Railway.
 

@@ -41,6 +41,7 @@ export async function POST(request: Request) {
       case "checkout.session.expired":
         await expireOrder(event.data.object as Stripe.Checkout.Session);
         break;
+      case "customer.subscription.created":
       case "customer.subscription.updated":
       case "customer.subscription.deleted":
         await syncSubscription(event.data.object as Stripe.Subscription);
@@ -78,8 +79,7 @@ async function fulfillOrder(session: Stripe.Checkout.Session) {
   if (!order || order.payment_status === "succeeded") return;
 
   const details = session.customer_details;
-  const shipping = (session as unknown as { shipping_details?: { name?: string; address?: Stripe.Address } })
-    .shipping_details;
+  const shipping = sessionShipping(session);
   const address = shipping?.address ?? details?.address ?? null;
   const paymentIntentId =
     typeof session.payment_intent === "string"
@@ -210,8 +210,31 @@ function tsToIso(unix: number | null | undefined): string | null {
 }
 
 function readNum(obj: unknown, key: string): number | undefined {
+  if (!obj || typeof obj !== "object") return undefined;
   const v = (obj as Record<string, unknown>)[key];
   return typeof v === "number" ? v : undefined;
+}
+
+type ShippingDetails = { name?: string | null; address?: Stripe.Address | null };
+
+// Stripe API 2025-03-31 moved a Checkout Session's shipping details from
+// `shipping_details` to `collected_information.shipping_details`. Read the new
+// place first and keep the old one for endpoints pinned to an older version.
+function sessionShipping(session: Stripe.Checkout.Session): ShippingDetails | null {
+  const s = session as unknown as {
+    collected_information?: { shipping_details?: ShippingDetails | null } | null;
+    shipping_details?: ShippingDetails | null;
+  };
+  return s.collected_information?.shipping_details ?? s.shipping_details ?? null;
+}
+
+// The same API version moved `current_period_start/end` from the subscription
+// onto each subscription item.
+function subPeriod(
+  sub: Stripe.Subscription,
+  key: "current_period_start" | "current_period_end",
+): number | undefined {
+  return readNum(sub, key) ?? readNum(sub.items?.data?.[0], key);
 }
 
 function invoiceSubId(invoice: Stripe.Invoice): string | null {
@@ -239,13 +262,12 @@ async function activateSubscription(session: Stripe.Checkout.Session) {
   const customerId =
     typeof session.customer === "string" ? session.customer : (session.customer?.id ?? null);
   const details = session.customer_details;
-  const shipping = (session as unknown as { shipping_details?: { address?: Stripe.Address } })
-    .shipping_details;
+  const shipping = sessionShipping(session);
   const address = shipping?.address ?? details?.address ?? null;
 
   const { data: existing } = await admin
     .from("subscriptions")
-    .select("status, amount_cents")
+    .select("status, amount_cents, stripe_subscription_id")
     .eq("id", dbId)
     .maybeSingle();
 
@@ -259,7 +281,9 @@ async function activateSubscription(session: Stripe.Checkout.Session) {
     })
     .eq("id", dbId);
 
-  if (existing && existing.status !== "active" && details?.email) {
+  // Only this handler sets stripe_subscription_id, so it marks a first activation.
+  // (Status can't be used: customer.subscription.created may already have set it.)
+  if (existing && !existing.stripe_subscription_id && details?.email) {
     const mail = subscriptionConfirmationEmail({
       amountCents: existing.amount_cents ?? 0,
       manageUrl: `${publicEnv.siteUrl}/account/subscriptions`,
@@ -271,16 +295,21 @@ async function activateSubscription(session: Stripe.Checkout.Session) {
 async function syncSubscription(sub: Stripe.Subscription) {
   const admin = createAdminClient();
   const dbId = sub.metadata?.subscription_db_id;
-  const periodEnd = readNum(sub, "current_period_end");
-  const periodStart = readNum(sub, "current_period_start");
+  const periodEnd = subPeriod(sub, "current_period_end");
+  const periodStart = subPeriod(sub, "current_period_start");
 
   const patch: Record<string, unknown> = {
     status: mapSubStatus(sub.status),
     cancel_at_period_end: sub.cancel_at_period_end,
-    current_period_start: tsToIso(periodStart),
-    current_period_end: tsToIso(periodEnd),
-    next_billing_at: tsToIso(periodEnd),
   };
+  // Only overwrite the stored dates when the event carries them.
+  if (periodStart !== undefined) patch.current_period_start = tsToIso(periodStart);
+  if (periodEnd !== undefined) patch.current_period_end = tsToIso(periodEnd);
+  // A subscription that is ending has no next billing date.
+  const ending =
+    sub.status === "canceled" || sub.status === "incomplete_expired" || sub.cancel_at_period_end;
+  if (ending) patch.next_billing_at = null;
+  else if (periodEnd !== undefined) patch.next_billing_at = tsToIso(periodEnd);
   if (sub.status === "canceled") patch.cancelled_at = new Date().toISOString();
 
   const target = admin.from("subscriptions").update(patch);

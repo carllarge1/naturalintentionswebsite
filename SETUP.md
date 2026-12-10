@@ -94,7 +94,8 @@ below are configured.
    - **Production:** Stripe Dashboard → Developers → Webhooks → Add endpoint
      `https://<your-domain>/api/stripe/webhook`, listening for
      `checkout.session.completed`, `checkout.session.expired`,
-     `customer.subscription.updated`, `customer.subscription.deleted`,
+     `customer.subscription.created`, `customer.subscription.updated`,
+     `customer.subscription.deleted`,
      `invoice.paid`, and `invoice.payment_failed`. Copy its signing secret →
      `STRIPE_WEBHOOK_SECRET`.
    - **Subscriptions:** enable the **Customer Portal** (Settings → Billing →
